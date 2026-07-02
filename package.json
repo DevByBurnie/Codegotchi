@@ -1,0 +1,48 @@
+{
+  "name": "codegotchi",
+  "displayName": "Codegotchi",
+  "description": "A tiny classic virtual pet for your VS Code sidebar.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:codegotchi.petView",
+    "onCommand:codegotchi.resetPet"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codegotchi.resetPet",
+        "title": "Codegotchi: Reset Pet"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codegotchi",
+          "title": "Codegotchi",
+          "icon": "media/codegotchi.svg"
+        }
+      ]
+    },
+    "views": {
+      "codegotchi": [
+        {
+          "type": "webview",
+          "id": "codegotchi.petView",
+          "name": "Pet"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js && node --check src/CodegotchiViewProvider.js && node --check src/constants.js && node --check src/petState.js && node --check src/random.js && node --check src/webviewHtml.js && node --check media/codegotchi.js"
+  },
+  "devDependencies": {}
+}
